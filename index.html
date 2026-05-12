@@ -1,13 +1,504 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Google AI Studio App</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AmoTech Editing Portfolio</title>
 
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+      background:#0b0f19;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* Scroll Bar */
+    ::-webkit-scrollbar{
+      width:8px;
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background:#00c3ff;
+      border-radius:20px;
+    }
+
+    /* Navbar */
+    nav{
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      z-index:1000;
+      background:rgba(0,0,0,0.4);
+      backdrop-filter:blur(12px);
+    }
+
+    nav h1{
+      font-size:2rem;
+      color:#00c3ff;
+      font-weight:800;
+    }
+
+    nav ul{
+      display:flex;
+      gap:25px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s;
+      font-weight:500;
+    }
+
+    nav ul li a:hover{
+      color:#00c3ff;
+    }
+
+    /* Hero Section */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:120px 8%;
+      background:
+      linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1600&auto=format&fit=crop')
+      center/cover no-repeat;
+    }
+
+    .hero-content h2{
+      font-size:4rem;
+      font-weight:800;
+      line-height:1.2;
+    }
+
+    .hero-content h2 span{
+      color:#00c3ff;
+    }
+
+    .hero-content p{
+      margin-top:20px;
+      font-size:1.1rem;
+      color:#ddd;
+      max-width:750px;
+      line-height:1.8;
+      margin-inline:auto;
+    }
+
+    .btn{
+      display:inline-block;
+      margin-top:35px;
+      padding:15px 35px;
+      background:#00c3ff;
+      color:#000;
+      text-decoration:none;
+      border-radius:50px;
+      font-weight:700;
+      transition:0.3s;
+      box-shadow:0 0 20px #00c3ff;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+      background:white;
+    }
+
+    /* Section */
+    section{
+      padding:100px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:2.8rem;
+      margin-bottom:60px;
+      color:#00c3ff;
+      font-weight:800;
+    }
+
+    /* About */
+    .about{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:50px;
+      align-items:center;
+    }
+
+    .about img{
+      width:100%;
+      border-radius:20px;
+      box-shadow:0 0 30px rgba(0,195,255,0.4);
+    }
+
+    .about-text h3{
+      font-size:2rem;
+      margin-bottom:20px;
+    }
+
+    .about-text p{
+      line-height:1.9;
+      color:#ccc;
+    }
+
+    /* Services */
+    .services{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .service-card{
+      background:#121826;
+      padding:40px 30px;
+      border-radius:20px;
+      text-align:center;
+      transition:0.4s;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .service-card:hover{
+      transform:translateY(-12px);
+      box-shadow:0 0 25px rgba(0,195,255,0.4);
+    }
+
+    .service-card i{
+      font-size:3rem;
+      color:#00c3ff;
+      margin-bottom:20px;
+    }
+
+    .service-card h3{
+      margin-bottom:15px;
+      font-size:1.5rem;
+    }
+
+    .service-card p{
+      color:#bbb;
+      line-height:1.7;
+    }
+
+    /* Portfolio */
+    .portfolio{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+    }
+
+    .portfolio-item{
+      overflow:hidden;
+      border-radius:20px;
+      position:relative;
+    }
+
+    .portfolio-item img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:0.5s;
+    }
+
+    .portfolio-item:hover img{
+      transform:scale(1.1);
+    }
+
+    .overlay{
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,0.7);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      opacity:0;
+      transition:0.4s;
+    }
+
+    .portfolio-item:hover .overlay{
+      opacity:1;
+    }
+
+    .overlay h4{
+      color:white;
+      font-size:1.5rem;
+    }
+
+    /* Contact */
+    .contact-box{
+      background:#121826;
+      padding:50px;
+      border-radius:25px;
+      text-align:center;
+      max-width:800px;
+      margin:auto;
+      box-shadow:0 0 20px rgba(0,195,255,0.2);
+    }
+
+    .contact-box h3{
+      font-size:2rem;
+      margin-bottom:20px;
+    }
+
+    .contact-info{
+      margin-top:25px;
+    }
+
+    .contact-info p{
+      margin:15px 0;
+      color:#ddd;
+      font-size:1.1rem;
+    }
+
+    .contact-info i{
+      color:#00c3ff;
+      margin-right:10px;
+    }
+
+    /* Footer */
+    footer{
+      text-align:center;
+      padding:30px;
+      background:#070b12;
+      color:#aaa;
+      margin-top:50px;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    /* Responsive */
+    @media(max-width:768px){
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        gap:15px;
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero-content h2{
+        font-size:2.5rem;
+      }
+
+      .section-title{
+        font-size:2.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h1>AmoTech</h1>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+
+      <h2>
+        Professional <span>Video Editing</span><br>
+        & Photo Editing
+      </h2>
+
+      <p>
+        Modern creative editing portfolio website developed using
+        HTML, CSS and JavaScript. I create professional video editing,
+        cinematic reels, social media content and high quality photo editing
+        that attracts clients and grows brands.
+      </p>
+
+      <a href="#portfolio" class="btn">
+        View My Work
+      </a>
+
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+
+    <h2 class="section-title">About Me</h2>
+
+    <div class="about">
+
+      <img
+      src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop"
+      alt="Editor">
+
+      <div class="about-text">
+
+        <h3>Hello, I'm Amanuel Desale</h3>
+
+        <p>
+          I am a passionate creative editor specialized in
+          professional video editing and photo manipulation.
+          My goal is to create modern, attractive and high-quality
+          visual content for brands, businesses and social media creators.
+          <br><br>
+          This portfolio website is developed as a static website
+          using HTML, CSS and JavaScript and it is fully responsive
+          for mobile, tablet and desktop devices.
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+
+    <h2 class="section-title">My Services</h2>
+
+    <div class="services">
+
+      <div class="service-card">
+        <i class="fa-solid fa-video"></i>
+        <h3>Video Editing</h3>
+        <p>
+          Professional cinematic editing for YouTube,
+          TikTok, Instagram Reels and commercial videos.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <i class="fa-solid fa-camera-retro"></i>
+        <h3>Photo Editing</h3>
+        <p>
+          High-end photo retouching, manipulation,
+          color grading and social media designs.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <i class="fa-solid fa-film"></i>
+        <h3>Content Creation</h3>
+        <p>
+          Attractive content creation with modern editing
+          styles that help brands grow online.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio">
+
+    <h2 class="section-title">Portfolio</h2>
+
+    <div class="portfolio">
+
+      <div class="portfolio-item">
+        <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1200&auto=format&fit=crop" alt="">
+        <div class="overlay">
+          <h4>Video Editing</h4>
+        </div>
+      </div>
+
+      <div class="portfolio-item">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" alt="">
+        <div class="overlay">
+          <h4>Photo Editing</h4>
+        </div>
+      </div>
+
+      <div class="portfolio-item">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="">
+        <div class="overlay">
+          <h4>Creative Design</h4>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+
+    <h2 class="section-title">Contact Me</h2>
+
+    <div class="contact-box">
+
+      <h3>Let's Work Together</h3>
+
+      <p>
+        Need professional editing services?
+        Contact me today and let's create something amazing.
+      </p>
+
+      <div class="contact-info">
+
+        <p>
+          <i class="fa-solid fa-user"></i>
+          Amanuel Desale
+        </p>
+
+        <p>
+          <i class="fa-solid fa-envelope"></i>
+          amotech@gmail.com
+        </p>
+
+        <p>
+          <i class="fa-solid fa-phone"></i>
+          0967145146
+        </p>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2026 AmoTech Editing Portfolio | Developed By Amanuel Desale
+  </footer>
+
+  <script>
+    // Navbar Shadow on Scroll
+    window.addEventListener("scroll", function(){
+      const nav = document.querySelector("nav");
+
+      nav.style.background =
+      window.scrollY > 50
+      ? "rgba(0,0,0,0.8)"
+      : "rgba(0,0,0,0.4)";
+    });
+  </script>
+
+</body>
+</html>
